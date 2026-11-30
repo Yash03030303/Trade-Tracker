@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Card, Button, Form, Spinner, Alert, Container, Row, Col } from 'react-bootstrap';
 import { getAuth } from 'firebase/auth';
 
-// Backend API URL — falls back to localhost for local development
+// Backend API URL — Render-hosted Python backend
 const API_URL = process.env.REACT_APP_AI_API_URL;
 
 const AIAnalysisPage = () => {
