@@ -14,7 +14,8 @@ import {
   faRobot,
   faArrowTrendUp,
   faSun,
-  faMoon
+  faMoon,
+  faCamera
 } from '@fortawesome/free-solid-svg-icons';
 import { useTheme } from '../context/ThemeContext';
 import './Sidebar.css';
@@ -42,12 +43,13 @@ const Sidebar = ({ user }) => {
   };
 
   const navItems = [
-    { to: '/dashboard',    icon: faChartLine,    label: 'Dashboard' },
-    { to: '/add-trade',    icon: faPlus,         label: 'Add Trade' },
-    { to: '/all-trades',   icon: faList,         label: 'All Trades' },
-    { to: '/swing-trades', icon: faArrowTrendUp, label: 'Swing Trades' },
-    { to: '/analytics',    icon: faChartBar,     label: 'Analytics' },
-    { to: '/ai-analysis',  icon: faRobot,        label: 'AI Analysis' },
+    { to: '/dashboard',          icon: faChartLine,    label: 'Dashboard' },
+    { to: '/add-trade',          icon: faPlus,         label: 'Add Trade' },
+    { to: '/all-trades',         icon: faList,         label: 'All Trades' },
+    { to: '/swing-trades',       icon: faArrowTrendUp, label: 'Swing Trades' },
+    { to: '/analytics',          icon: faChartBar,     label: 'Analytics' },
+    { to: '/ai-analysis',        icon: faRobot,        label: 'AI Analysis' },
+    { to: '/portfolio-analysis', icon: faCamera,       label: 'Portfolio Scan' },
   ];
 
   return (
