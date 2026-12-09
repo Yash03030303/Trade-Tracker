@@ -79,8 +79,8 @@ const Login = () => {
                 placeholder="Enter your email"
                 required
                 style={inputStyle}
-                onFocus={e => { e.target.style.borderColor = '#6366f1'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.2)'; }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                onFocus={e => { e.target.style.borderColor = '#8EB69B'; e.target.style.boxShadow = '0 0 0 3px rgba(142,182,155,0.25)'; }}
+                onBlur={e => { e.target.style.borderColor = 'rgba(142,182,155,0.2)'; e.target.style.boxShadow = 'none'; }}
               />
             </div>
 
@@ -115,8 +115,8 @@ const Login = () => {
               type="submit"
               disabled={loading}
               style={{ ...submitBtnStyle, opacity: loading ? 0.7 : 1 }}
-              onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 25px rgba(99,102,241,0.5)'; }}}
-              onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 15px rgba(99,102,241,0.35)'; }}
+              onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 25px rgba(142,182,155,0.4)'; }}}
+              onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 15px rgba(142,182,155,0.3)'; }}
             >
               {loading ? (
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
