@@ -91,8 +91,8 @@ const Register = () => {
                   placeholder={placeholder}
                   required
                   style={inputStyle}
-                  onFocus={e => { e.target.style.borderColor = '#6366f1'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.2)'; }}
-                  onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; e.target.style.boxShadow = 'none'; }}
+                  onFocus={e => { e.target.style.borderColor = '#8EB69B'; e.target.style.boxShadow = '0 0 0 3px rgba(142,182,155,0.25)'; }}
+                  onBlur={e => { e.target.style.borderColor = 'rgba(142,182,155,0.2)'; e.target.style.boxShadow = 'none'; }}
                 />
               </div>
             ))}
@@ -101,8 +101,8 @@ const Register = () => {
               type="submit"
               disabled={loading}
               style={{ ...submitBtnStyle, opacity: loading ? 0.7 : 1 }}
-              onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 25px rgba(99,102,241,0.5)'; }}}
-              onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 15px rgba(99,102,241,0.35)'; }}
+              onMouseEnter={e => { if (!loading) { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 25px rgba(142,182,155,0.4)'; }}}
+              onMouseLeave={e => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = '0 4px 15px rgba(142,182,155,0.3)'; }}
             >
               {loading ? (
                 <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
@@ -125,7 +125,7 @@ const Register = () => {
 /* ─── Styles ─── */
 const authPageStyle = {
   minHeight: '100vh',
-  background: 'linear-gradient(135deg, #0a0e1a 0%, #1a1040 50%, #0a0e1a 100%)',
+  background: 'linear-gradient(135deg, #051F20 0%, #0B2B26 50%, #051F20 100%)',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
   padding: '40px 16px', position: 'relative', overflow: 'hidden',
 };
@@ -133,14 +133,14 @@ const authPageStyle = {
 const blobStyle1 = {
   position: 'absolute', top: '-20%', right: '-10%',
   width: '500px', height: '500px', borderRadius: '50%',
-  background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)',
+  background: 'radial-gradient(circle, rgba(142,182,155,0.15) 0%, transparent 70%)',
   pointerEvents: 'none',
 };
 
 const blobStyle2 = {
   position: 'absolute', bottom: '-20%', left: '-10%',
   width: '400px', height: '400px', borderRadius: '50%',
-  background: 'radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)',
+  background: 'radial-gradient(circle, rgba(35,83,71,0.25) 0%, transparent 70%)',
   pointerEvents: 'none',
 };
 
@@ -150,17 +150,17 @@ const logoWrapStyle = { display: 'flex', alignItems: 'center', gap: '14px', just
 
 const logoIconStyle = {
   width: '52px', height: '52px', borderRadius: '16px',
-  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+  background: 'linear-gradient(135deg, #235347, #8EB69B)',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
-  fontSize: '1.6rem', boxShadow: '0 0 25px rgba(99,102,241,0.4)', flexShrink: 0,
+  fontSize: '1.6rem', boxShadow: '0 0 25px rgba(142,182,155,0.4)', flexShrink: 0,
 };
 
 const logoTitleStyle = { margin: 0, fontSize: '1.3rem', fontWeight: '800', color: '#f1f5f9', fontFamily: 'Inter, sans-serif', letterSpacing: '-0.3px' };
 const logoSubStyle = { margin: 0, fontSize: '0.78rem', color: '#64748b', fontFamily: 'Inter, sans-serif' };
 
 const cardStyle = {
-  background: 'rgba(17, 24, 39, 0.85)', backdropFilter: 'blur(20px)',
-  WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.07)',
+  background: 'rgba(11, 43, 38, 0.85)', backdropFilter: 'blur(20px)',
+  WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(142, 182, 155, 0.15)',
   borderRadius: '20px', padding: '32px 28px',
   boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
 };
@@ -186,20 +186,20 @@ const labelStyle = {
 
 const inputStyle = {
   width: '100%', padding: '11px 14px',
-  background: 'rgba(26,34,54,0.8)', border: '1px solid rgba(255,255,255,0.1)',
-  borderRadius: '10px', color: '#f1f5f9', fontSize: '0.88rem',
+  background: 'rgba(5, 31, 32, 0.8)', border: '1px solid rgba(142, 182, 155, 0.2)',
+  borderRadius: '10px', color: '#DAF1DE', fontSize: '0.88rem',
   fontFamily: 'Inter, sans-serif', outline: 'none',
   transition: 'border-color 0.2s, box-shadow 0.2s',
 };
 
 const submitBtnStyle = {
   width: '100%', padding: '13px', marginTop: '8px',
-  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-  border: 'none', borderRadius: '12px', color: 'white',
+  background: 'linear-gradient(135deg, #235347, #8EB69B)',
+  border: 'none', borderRadius: '12px', color: '#DAF1DE',
   fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer',
   fontFamily: 'Inter, sans-serif',
   transition: 'transform 0.2s, box-shadow 0.2s',
-  boxShadow: '0 4px 15px rgba(99,102,241,0.35)', letterSpacing: '0.3px',
+  boxShadow: '0 4px 15px rgba(142, 182, 155, 0.3)', letterSpacing: '0.3px',
 };
 
 const spinnerStyle = {
@@ -215,6 +215,6 @@ const dividerStyle = {
   fontSize: '0.85rem', fontFamily: 'Inter, sans-serif',
 };
 
-const linkStyle = { color: '#6366f1', fontWeight: '700', textDecoration: 'none' };
+const linkStyle = { color: '#8EB69B', fontWeight: '700', textDecoration: 'none' };
 
 export default Register;
