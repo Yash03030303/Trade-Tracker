@@ -85,7 +85,10 @@ const Login = () => {
             </div>
 
             <div style={fieldGroupStyle}>
-              <label style={labelStyle}>Password</label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                <label style={{ ...labelStyle, marginBottom: 0 }}>Password</label>
+                <Link to="/forgot-password" style={forgotLinkStyle}>Forgot password?</Link>
+              </div>
               <div style={{ position: 'relative' }}>
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -277,6 +280,12 @@ const dividerStyle = {
 
 const linkStyle = {
   color: '#8EB69B', fontWeight: '700', textDecoration: 'none',
+  transition: 'color 0.2s',
+};
+
+const forgotLinkStyle = {
+  color: '#64748b', fontWeight: '500', textDecoration: 'none',
+  fontSize: '0.78rem', fontFamily: 'Inter, sans-serif',
   transition: 'color 0.2s',
 };
 
