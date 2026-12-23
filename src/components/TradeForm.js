@@ -18,7 +18,8 @@ const MISTAKE_OPTIONS = [
 const EMPTY_FORM = {
   stockName: '', buyPrice: '', sellPrice: '', quantity: '',
   brokerage: '0', taxes: '0', tradeType: 'intraday',
-  buyDate: '', sellDate: '', mistakesMade: [], lessonsLearned: ''
+  buyDate: '', sellDate: '', mistakesMade: [], lessonsLearned: '',
+  stopLoss: '', target: ''
 };
 
 const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) => {
@@ -48,6 +49,8 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
       sellDate:       toInputDate(initialData.sellDate),
       mistakesMade:   initialData.mistakesMade   ?? [],
       lessonsLearned: initialData.lessonsLearned ?? '',
+      stopLoss:       initialData.stopLoss       !== undefined && initialData.stopLoss !== null ? String(initialData.stopLoss) : '',
+      target:         initialData.target         !== undefined && initialData.target   !== null ? String(initialData.target)   : '',
     });
   }, [initialData]);
 
@@ -69,6 +72,26 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
 
     return { gross, net, pct, invested, isProfit };
   }, [formData.buyPrice, formData.sellPrice, formData.quantity, formData.brokerage, formData.taxes]);
+
+  /* ── live Risk / Reward calculation (based on optional SL & Target) ── */
+  const riskReward = useMemo(() => {
+    const buy = parseFloat(formData.buyPrice) || 0;
+    const sl  = parseFloat(formData.stopLoss) || 0;
+    const tgt = parseFloat(formData.target)   || 0;
+
+    if (!buy) return null;
+
+    // Risk % — only meaningful if stop loss is below buy price (long trade)
+    const riskPct = (sl && sl < buy) ? ((buy - sl) / buy) * 100 : null;
+    // Reward % — only meaningful if target is above buy price
+    const rewardPct = (tgt && tgt > buy) ? ((tgt - buy) / buy) * 100 : null;
+    // Risk:Reward ratio — only when both are valid
+    const ratio = (riskPct && rewardPct && riskPct > 0) ? (rewardPct / riskPct) : null;
+
+    if (riskPct === null && rewardPct === null) return null;
+
+    return { riskPct, rewardPct, ratio };
+  }, [formData.buyPrice, formData.stopLoss, formData.target]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -115,6 +138,8 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
       sellDate:       formData.sellDate || null,
       mistakesMade:   formData.mistakesMade,
       lessonsLearned: formData.lessonsLearned.trim() || '',
+      stopLoss:       formData.stopLoss ? parseFloat(formData.stopLoss) : null,
+      target:         formData.target   ? parseFloat(formData.target)   : null,
     };
     try {
       if (typeof onSubmit === 'function')        await onSubmit(payload);
@@ -270,8 +295,29 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
                 </div>
               )}
 
-              {/* ── Section 4: Mistakes Made ── */}
-              <SectionLabel step="4" title="Mistakes Made" icon="⚠️" required
+              {/* ── Section 4: Risk Management ── */}
+              <SectionLabel step="4" title="Risk Management" icon="🎯" hint="Optional" />
+              <div className="tf-row-2">
+                <Field label="Stop Loss (₹)" hint="Your exit risk level">
+                  <div className="tf-input-prefix-wrap">
+                    <span className="tf-prefix">₹</span>
+                    <input className="tf-input tf-input-prefix" type="number"
+                      step="0.01" name="stopLoss" value={formData.stopLoss}
+                      onChange={handleChange} placeholder="0.00" />
+                  </div>
+                </Field>
+                <Field label="Target (₹)" hint="Your profit target">
+                  <div className="tf-input-prefix-wrap">
+                    <span className="tf-prefix">₹</span>
+                    <input className="tf-input tf-input-prefix" type="number"
+                      step="0.01" name="target" value={formData.target}
+                      onChange={handleChange} placeholder="0.00" />
+                  </div>
+                </Field>
+              </div>
+
+              {/* ── Section 5: Mistakes Made ── */}
+              <SectionLabel step="5" title="Mistakes Made" icon="⚠️" required
                 badge={formData.mistakesMade.length > 0 ? `${formData.mistakesMade.length} selected` : null}
               />
               <div className="tf-mistakes-grid">
@@ -297,8 +343,8 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
                 </p>
               )}
 
-              {/* ── Section 5: Lessons Learned ── */}
-              <SectionLabel step="5" title="Lessons Learned" icon="📝" hint="Optional" />
+              {/* ── Section 6: Lessons Learned ── */}
+              <SectionLabel step="6" title="Lessons Learned" icon="📝" hint="Optional" />
               <textarea
                 className="tf-input tf-textarea"
                 name="lessonsLearned"
@@ -371,6 +417,17 @@ const TradeForm = ({ onAddTrade, onSubmit, initialData = null, submitLabel }) =>
               <SummaryRow label="Buy Date"   value={formData.buyDate   || '—'} />
               {!isIntraday && <SummaryRow label="Sell Date" value={formData.sellDate || 'Still Holding'} />}
               <SummaryRow label="Qty"        value={formData.quantity  || '—'} />
+              <SummaryRow label="Stop Loss"  value={formData.stopLoss ? `₹${formData.stopLoss}` : '—'} />
+              <SummaryRow label="Risk %"
+                value={riskReward?.riskPct != null ? `-${riskReward.riskPct.toFixed(2)}%` : '—'}
+                colored={riskReward?.riskPct != null ? false : undefined} />
+              <SummaryRow label="Target"     value={formData.target ? `₹${formData.target}` : '—'} />
+              <SummaryRow label="Reward %"
+                value={riskReward?.rewardPct != null ? `+${riskReward.rewardPct.toFixed(2)}%` : '—'}
+                colored={riskReward?.rewardPct != null ? true : undefined} />
+              {riskReward?.ratio != null && (
+                <SummaryRow label="Risk : Reward" value={`1 : ${riskReward.ratio.toFixed(2)}`} />
+              )}
               <SummaryRow label="Mistakes"   value={formData.mistakesMade.length ? formData.mistakesMade.join(', ') : 'None selected'} wrap />
             </div>
 
@@ -431,10 +488,12 @@ const PlRow = ({ label, value, colored, bold }) => (
   </div>
 );
 
-const SummaryRow = ({ label, value, upper, wrap }) => (
+const SummaryRow = ({ label, value, upper, wrap, colored }) => (
   <div className="tf-summary-row">
     <span className="tf-sum-label">{label}</span>
-    <span className={`tf-sum-value ${upper ? 'upper' : ''} ${wrap ? 'wrap' : ''}`}>{value}</span>
+    <span className={`tf-sum-value ${upper ? 'upper' : ''} ${wrap ? 'wrap' : ''} ${colored === true ? 'profit' : colored === false ? 'loss' : ''}`}>
+      {value}
+    </span>
   </div>
 );
 
@@ -795,6 +854,8 @@ const CSS = `
 .tf-sum-value { color: var(--text-primary); font-weight: 600; text-align: right; }
 .tf-sum-value.upper { text-transform: uppercase; letter-spacing: 0.5px; }
 .tf-sum-value.wrap  { word-break: break-word; font-size: 0.72rem; font-weight: 500; }
+.tf-sum-value.profit { color: var(--profit); }
+.tf-sum-value.loss   { color: var(--loss); }
 
 /* Checklist */
 .tf-check-item {
